@@ -39,7 +39,7 @@ RUN set -x \
         | tee /etc/apt/sources.list.d/nginx.list \
     && echo "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" \
         | tee /etc/apt/preferences.d/99nginx \
-    && add-apt-repository ppa:ondrej/php \
+    && curl -sSL https://packages.sury.org/php/README.txt | bash \
     && apt-get update \
     && apt-get -y --no-install-recommends --no-install-suggests install \
         nginx \
